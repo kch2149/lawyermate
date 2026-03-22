@@ -54,11 +54,14 @@
             color: #b8a06a;
             padding: 0.5rem 1rem;
             border-radius: 9999px;
-            font-size: 0.875rem;
+            font-size: 0.825rem;
             font-weight: 500;
             display: inline-block;
-            margin: 0.25rem;
+            margin: 0.2rem;
             transition: all 0.3s ease;
+        }
+        @media (min-width: 768px) {
+            .keyword-chip { font-size: 0.875rem; margin: 0.25rem; }
         }
         .keyword-chip:hover {
             background-color: rgba(184, 160, 106, 0.2);
@@ -104,41 +107,71 @@
             transform: translateY(-8px);
             box-shadow: 0 10px 30px rgba(184, 160, 106, 0.15);
         }
+
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transition: all 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+            padding-bottom: 20px;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-brand-gold selection:text-black">
 
     <!-- Navigation -->
     <nav class="fixed w-full z-50 bg-brand-bg/90 backdrop-blur-md border-b border-gray-800 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-2xl font-bold tracking-tighter text-white font-logo">LawyerMate</div>
-            <div class="flex space-x-4 md:space-x-8 text-sm font-medium items-center text-gray-300">
-                <a href="#pricing" class="hidden md:block hover:text-brand-gold transition">솔루션 안내</a>
-                <a href="#contact" class="bg-brand-gold text-black px-5 py-2 md:py-2.5 rounded-full font-bold hover:bg-brand-goldHover transition shadow-[0_0_15px_rgba(184,160,106,0.3)]">상담 신청</a>
+        <div class="max-w-7xl mx-auto px-6 py-3 md:py-4 flex justify-between items-center relative">
+            <div class="text-xl md:text-2xl font-bold tracking-tighter text-white font-logo">LawyerMate</div>
+            
+            <!-- PC Menu -->
+            <div class="hidden md:flex space-x-8 text-sm font-medium items-center text-gray-300">
+                <a href="#pricing" class="hover:text-brand-gold transition">솔루션 안내</a>
+                <a href="#contact" class="bg-brand-gold text-black px-5 py-2.5 rounded-full font-bold hover:bg-brand-goldHover transition shadow-[0_0_15px_rgba(184,160,106,0.3)]">상담 신청</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 focus:outline-none p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="absolute top-full left-0 w-full bg-[#0F1115] md:hidden border-b border-gray-800">
+                <div class="px-6 pt-4 flex flex-col space-y-5 text-base font-medium text-gray-200">
+                    <a href="#insight" class="hover:text-brand-gold transition border-b border-gray-800/50 pb-2">의뢰인 심리</a>
+                    <a href="#pricing" class="hover:text-brand-gold transition border-b border-gray-800/50 pb-2">솔루션 안내</a>
+                    <a href="#contact" class="bg-brand-gold text-black px-5 py-3 rounded-full font-bold text-center shadow-lg active:scale-95 transition">상담 신청하기</a>
+                </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="pt-48 pb-32 px-6 relative overflow-hidden">
-        <!-- 배경 장식 -->
+    <section class="pt-32 pb-20 md:pt-48 md:pb-32 px-6 relative overflow-hidden">
         <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-gold/5 blur-[120px] rounded-full pointer-events-none"></div>
         <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-brand-gold/5 blur-[120px] rounded-full pointer-events-none"></div>
 
         <div class="max-w-5xl mx-auto text-center relative z-10">
-            <h1 class="text-3xl sm:text-4xl md:text-6xl mb-8 leading-tight font-bold">
+            <h1 class="text-3xl md:text-6xl mb-6 md:mb-8 leading-[1.2] md:leading-tight font-bold">
                 실력 있는 변호사가<br>
                 <span class="text-gradient">선택받을 수 있도록</span>
             </h1>
-            <p class="text-base sm:text-lg md:text-xl text-brand-textSub mb-12 font-light max-w-3xl mx-auto leading-relaxed">
+            <p class="text-[0.95rem] md:text-xl text-brand-textSub mb-10 md:mb-12 font-light max-w-2xl mx-auto leading-relaxed md:leading-normal px-2">
                 '1지역 1분야 1변호사' 원칙.<br class="hidden md:block">
-                변호사님의 전문성을 독점적으로 증명하고 수임으로 연결합니다.
+                변호사님의 전문성을 독점적으로 증명하고<br class="md:hidden"> 수임으로 연결합니다.
             </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
-                <a href="#contact" class="bg-brand-gold text-black px-8 md:px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition transform shadow-[0_0_20px_rgba(184,160,106,0.4)] w-full sm:w-auto text-center">
+            <div class="flex flex-col md:flex-row justify-center gap-4 md:gap-6 px-6 md:px-0 max-w-sm md:max-w-none mx-auto">
+                <a href="#contact" class="bg-brand-gold text-black px-8 py-4 rounded-full font-bold md:text-lg hover:scale-105 transition transform shadow-[0_0_20px_rgba(184,160,106,0.4)] w-full md:w-auto text-center">
                     무료 컨설팅 신청하기
                 </a>
-                <a href="#contact" class="border border-gray-600 px-8 md:px-10 py-4 rounded-full font-bold text-lg hover:border-brand-gold hover:text-brand-gold transition w-full sm:w-auto text-center">
+                <a href="#contact" class="border border-gray-600 px-8 py-4 rounded-full font-bold md:text-lg hover:border-brand-gold hover:text-brand-gold transition w-full md:w-auto text-center">
                     문의 남기기
                 </a>
             </div>
@@ -146,13 +179,13 @@
     </section>
 
     <!-- Insight Section -->
-    <section id="insight" class="py-24 px-6 bg-brand-card border-y border-gray-800">
+    <section id="insight" class="py-20 md:py-24 px-6 bg-brand-card border-y border-gray-800">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-2xl md:text-3xl font-bold mb-6">의뢰인은 '변호사'를 검색하지 않습니다</h2>
-                <p class="text-lg text-brand-gold font-medium mb-10">오직 <span class="text-white border-b-2 border-brand-gold">구체적인 상황</span>을 검색합니다.</p>
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 md:mb-6 leading-snug">의뢰인은 '변호사'를 검색하지 않습니다</h2>
+                <p class="text-base md:text-lg text-brand-gold font-medium mb-8 md:mb-10 px-4 leading-relaxed">오직 <span class="text-white border-b-2 border-brand-gold">구체적인 상황</span>을 검색합니다.</p>
                 
-                <div class="flex flex-wrap justify-center gap-2 max-w-3xl mx-auto animate-float">
+                <div class="flex flex-wrap justify-center gap-1.5 md:gap-2 max-w-3xl mx-auto animate-float px-2">
                     <span class="keyword-chip">경찰서 출석 요구 대응</span>
                     <span class="keyword-chip">음주운전 벌금</span>
                     <span class="keyword-chip">상간녀 소장 답변서</span>
@@ -162,60 +195,59 @@
                     <span class="keyword-chip">카촬죄 처벌 수위</span>
                 </div>
                 
-                <p class="mt-12 text-lg md:text-xl text-gray-300 font-light">
+                <p class="mt-10 md:mt-12 text-base md:text-xl text-gray-300 font-light px-4 leading-relaxed">
                     변호사님의 전문성은 <strong class="text-brand-gold font-bold">‘검색 단계’</strong>에서 발견되어야 합니다.
                 </p>
             </div>
 
-            <!-- Customer Journey Chart -->
-            <div class="mt-20 bg-[#111318] rounded-3xl p-6 md:p-12 border border-gray-800 shadow-2xl">
-                <!-- Chart Title -->
-                <div class="mb-10">
-                    <div class="w-12 h-1 bg-brand-gold mb-6"></div>
-                    <h3 class="text-xl md:text-2xl font-bold leading-snug text-white">
+            <!-- Customer Journey Chart (Refined for Mobile) -->
+            <div class="mt-12 md:mt-20 bg-[#111318] rounded-2xl md:rounded-3xl p-6 md:p-12 border border-gray-800 shadow-2xl overflow-hidden">
+                <div class="mb-8 md:mb-10 text-center md:text-left">
+                    <div class="w-12 h-1 bg-brand-gold mb-6 mx-auto md:mx-0"></div>
+                    <h3 class="text-lg md:text-2xl font-bold leading-snug text-white">
                         불안하고 급박한 의뢰인은<br class="hidden md:block">
-                        <span class="text-brand-gold">'블라인드 명예훼손'</span> 같은 구체적 키워드부터 검색합니다.
+                        <span class="text-brand-gold">'구체적 키워드'</span>부터 검색합니다.
                     </h3>
                 </div>
 
-                <!-- Table Container -->
-                <div class="overflow-x-auto pb-4 custom-scrollbar">
+                <!-- Desktop Table View (Hidden on Mobile) -->
+                <div class="hidden md:block overflow-x-auto pb-4 custom-scrollbar">
                     <table class="w-full text-left border-collapse min-w-[850px]">
                         <thead>
                             <tr class="border-y border-brand-gold/50 text-sm text-gray-400 font-medium">
                                 <th class="py-4 px-4 w-[20%]">의뢰인의 행동 단계</th>
                                 <th class="py-4 px-4 w-[35%]"></th>
                                 <th class="py-4 px-4 w-[30%] text-right">의뢰인 행동</th>
-                                <th class="py-4 px-4 w-[15%] text-right">주요 채널</th>
+                                <th class="py-4 px-4 w-[15%] text-right whitespace-nowrap">주요 채널</th>
                             </tr>
                         </thead>
-                        <tbody class="text-sm md:text-base divide-y divide-gray-800/60">
+                        <tbody class="text-base divide-y divide-gray-800/60">
                             <tr class="hover:bg-gray-800/30 transition-colors">
-                                <td class="py-6 px-4 font-bold text-white whitespace-nowrap">1. 문제 인식</td>
+                                <td class="py-6 px-4 font-bold text-white">1. 문제 인식</td>
                                 <td class="py-6 px-4 text-gray-500 italic">"경찰서에서 오라는데 어떡하지?"</td>
                                 <td class="py-6 px-4 text-gray-300 text-right">구체적 상황 검색</td>
-                                <td class="py-6 px-4 text-brand-gold font-medium text-right whitespace-nowrap">네이버 검색</td>
+                                <td class="py-6 px-4 text-brand-gold font-medium text-right">네이버 검색</td>
                             </tr>
                             <tr class="hover:bg-gray-800/30 transition-colors">
-                                <td class="py-6 px-4 font-bold text-white whitespace-nowrap">2. 정보 탐색</td>
+                                <td class="py-6 px-4 font-bold text-white">2. 정보 탐색</td>
                                 <td class="py-6 px-4 text-gray-500 italic">"일단 검색해보자"</td>
-                                <td class="py-6 px-4 text-gray-300 text-right">블로그 글을 읽으며 실제 해결 방법 및 판례 파악</td>
-                                <td class="py-6 px-4 text-brand-gold font-medium text-right whitespace-nowrap">네이버 블로그</td>
+                                <td class="py-6 px-4 text-gray-300 text-right">블로그 글을 읽으며 해결 방법 파악</td>
+                                <td class="py-6 px-4 text-brand-gold font-medium text-right">네이버 블로그</td>
                             </tr>
                             <tr class="hover:bg-gray-800/30 transition-colors">
-                                <td class="py-6 px-4 font-bold text-white whitespace-nowrap">3. 전문가 비교</td>
+                                <td class="py-6 px-4 font-bold text-white">3. 전문가 비교</td>
                                 <td class="py-6 px-4 text-gray-500 italic">"비슷한 성공 사례가 있을까?"</td>
                                 <td class="py-6 px-4 text-gray-300 text-right">이력과 성공 사례 확인</td>
-                                <td class="py-6 px-4 text-brand-gold font-medium text-right whitespace-nowrap">블로그, 로톡</td>
+                                <td class="py-6 px-4 text-brand-gold font-medium text-right">블로그, 로톡</td>
                             </tr>
                             <tr class="hover:bg-gray-800/30 transition-colors">
-                                <td class="py-6 px-4 font-bold text-white whitespace-nowrap">4. 상담 문의</td>
-                                <td class="py-6 px-4 text-gray-500 italic">"괜찮은 것 같네. 상담부터 받아보자"</td>
-                                <td class="py-6 px-4 text-gray-300 text-right">로톡 포스트 확인 또는 전화로 즉시 상담 신청</td>
-                                <td class="py-6 px-4 text-brand-gold font-medium text-right whitespace-nowrap">로톡, 전화</td>
+                                <td class="py-6 px-4 font-bold text-white">4. 상담 문의</td>
+                                <td class="py-6 px-4 text-gray-500 italic">"괜찮은 것 같네. 상담 받아보자"</td>
+                                <td class="py-6 px-4 text-gray-300 text-right">전화 또는 로톡으로 신청</td>
+                                <td class="py-6 px-4 text-brand-gold font-medium text-right">로톡, 전화</td>
                             </tr>
                             <tr class="border-b border-gray-800/60 hover:bg-gray-800/30 transition-colors">
-                                <td class="py-6 px-4 font-bold text-white whitespace-nowrap">5. 수임 결정</td>
+                                <td class="py-6 px-4 font-bold text-white">5. 수임 결정</td>
                                 <td class="py-6 px-4 text-gray-500 italic">"이 변호사에게 맡기자"</td>
                                 <td class="py-6 px-4 text-gray-300 text-right">대면 상담 후 최종 결정</td>
                                 <td class="py-6 px-4 text-brand-gold font-medium text-right whitespace-nowrap">대면 상담</td>
@@ -223,74 +255,125 @@
                         </tbody>
                     </table>
                 </div>
+
+                <!-- Mobile Timeline View (Visible only on Mobile) -->
+                <div class="md:hidden space-y-8 relative">
+                    <!-- Vertical Line Connector -->
+                    <div class="absolute left-[15px] top-2 bottom-2 w-0.5 bg-gray-800"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-1 w-8 h-8 bg-brand-bg border-2 border-brand-gold rounded-full flex items-center justify-center text-brand-gold font-bold text-sm z-10">1</div>
+                        <div class="flex justify-between items-start mb-1">
+                            <span class="font-bold text-white">문제 인식</span>
+                            <span class="text-[10px] bg-brand-gold/10 text-brand-gold px-2 py-0.5 rounded border border-brand-gold/20">네이버 검색</span>
+                        </div>
+                        <p class="text-xs text-gray-500 italic mb-2">"경찰서에서 오라는데 어떡하지?"</p>
+                        <p class="text-sm text-gray-300">구체적 상황 검색</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-1 w-8 h-8 bg-brand-bg border-2 border-gray-700 rounded-full flex items-center justify-center text-gray-500 font-bold text-sm z-10">2</div>
+                        <div class="flex justify-between items-start mb-1">
+                            <span class="font-bold text-white">정보 탐색</span>
+                            <span class="text-[10px] bg-brand-gold/10 text-brand-gold px-2 py-0.5 rounded border border-brand-gold/20">네이버 블로그</span>
+                        </div>
+                        <p class="text-xs text-gray-500 italic mb-2">"일단 검색해보자"</p>
+                        <p class="text-sm text-gray-300">블로그 글을 읽으며 실제 해결 방법 및 판례 파악</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-1 w-8 h-8 bg-brand-bg border-2 border-gray-700 rounded-full flex items-center justify-center text-gray-500 font-bold text-sm z-10">3</div>
+                        <div class="flex justify-between items-start mb-1">
+                            <span class="font-bold text-white">전문가 비교</span>
+                            <span class="text-[10px] bg-brand-gold/10 text-brand-gold px-2 py-0.5 rounded border border-brand-gold/20">블로그, 로톡</span>
+                        </div>
+                        <p class="text-xs text-gray-500 italic mb-2">"비슷한 성공 사례가 있을까?"</p>
+                        <p class="text-sm text-gray-300">변호사의 이력과 성공 사례 확인</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-1 w-8 h-8 bg-brand-bg border-2 border-gray-700 rounded-full flex items-center justify-center text-gray-500 font-bold text-sm z-10">4</div>
+                        <div class="flex justify-between items-start mb-1">
+                            <span class="font-bold text-white">상담 문의</span>
+                            <span class="text-[10px] bg-brand-gold/10 text-brand-gold px-2 py-0.5 rounded border border-brand-gold/20">전화, 로톡</span>
+                        </div>
+                        <p class="text-xs text-gray-500 italic mb-2">"괜찮은 것 같네. 상담 받아보자"</p>
+                        <p class="text-sm text-gray-300">로톡 포스트 확인 또는 즉시 전화 상담 신청</p>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 top-1 w-8 h-8 bg-brand-gold border-2 border-brand-gold rounded-full flex items-center justify-center text-black font-bold text-sm z-10">5</div>
+                        <div class="flex justify-between items-start mb-1">
+                            <span class="font-bold text-white">수임 결정</span>
+                            <span class="text-[10px] bg-brand-gold/10 text-brand-gold px-2 py-0.5 rounded border border-brand-gold/20">대면 상담</span>
+                        </div>
+                        <p class="text-xs text-gray-500 italic mb-2">"이 변호사에게 맡기자"</p>
+                        <p class="text-sm text-brand-gold font-medium">대면 상담 후 최종 수임 결정</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Strategy Section -->
-    <section class="py-24 px-6 relative">
+    <section class="py-20 md:py-24 px-6 relative">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-2xl md:text-3xl font-bold mb-4">상담 문의를 극대화하는 단계별 채널 전략</h2>
-                <p class="text-brand-textSub">블로그로 전문성을 증명하고, 로톡으로 확실한 상담을 이끌어냅니다.</p>
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">상담 문의를 극대화하는 채널 전략</h2>
+                <p class="text-[0.9rem] md:text-base text-brand-textSub px-2">블로그로 전문성을 증명하고, 로톡으로 확실한 상담을 이끌어냅니다.</p>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8">
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8">
                 <!-- Naver Strategy -->
-                <div class="bg-brand-card p-10 rounded-3xl border border-gray-800">
-                    <div class="text-brand-gold text-sm font-bold tracking-widest mb-2">STEP 1. MASS TRAFFIC</div>
-                    <h3 class="text-2xl font-bold mb-5">네이버 블로그</h3>
-                    
-                    <!-- 텍스트 영역 높이를 고정하여 하단 리스트 시작 위치를 통일 -->
-                    <div class="h-[7.5rem] sm:h-[6.5rem] md:h-[9rem] lg:h-[6.5rem] xl:h-[5.5rem] mb-4">
-                        <p class="text-brand-textSub leading-relaxed">
-                            단순 정보 나열이 아닌, 판례와 법적 논리를 담은 깊이 있는 원고. 1개월 1개 핵심 테마 집중 공략으로 해당 분야의 권위자로 포지셔닝합니다.
-                        </p>
-                    </div>
-
-                    <ul class="space-y-4">
+                <div class="bg-brand-card p-8 md:p-10 rounded-2xl md:rounded-3xl border border-gray-800">
+                    <div class="text-brand-gold text-xs font-bold tracking-widest mb-2">STEP 1. MASS TRAFFIC</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-5">네이버 블로그</h3>
+                    <p class="text-sm md:text-base text-brand-textSub mb-8 leading-relaxed">
+                        단순 정보 나열이 아닌, 판례와 법적 논리를 담은 깊이 있는 원고. 1개월 1개 핵심 테마 집중 공략으로 해당 분야의 권위자로 포지셔닝합니다.
+                    </p>
+                    <ul class="space-y-4 text-sm md:text-base">
                         <li class="flex items-start">
                             <span class="text-brand-gold mr-3">✓</span>
                             <div>
                                 <strong class="text-white block">검색 의도를 고려한 키워드 발굴</strong>
-                                <span class="text-sm text-gray-400">'음주운전'(X) -> '음주운전 2진 아웃 벌금'(O)</span>
+                                <span class="text-xs md:text-sm text-gray-400">'음주운전'(X) -> '음주운전 2진 아웃 벌금'(O)</span>
                             </div>
                         </li>
                         <li class="flex items-start">
                             <span class="text-brand-gold mr-3">✓</span>
                             <div>
                                 <strong class="text-white block">고품질 콘텐츠 정규 발행</strong>
-                                <span class="text-sm text-gray-400">4,000~6,000자 원고, 체류시간 2분 30초 이상 목표</span>
+                                <span class="text-xs md:text-sm text-gray-400">4,000~6,000자 원고, 체류시간 2분 30초 이상 목표</span>
                             </div>
                         </li>
                     </ul>
                 </div>
 
                 <!-- Lawtalk Strategy -->
-                <div class="bg-brand-card p-10 rounded-3xl border border-gray-800">
-                    <div class="text-brand-gold text-sm font-bold tracking-widest mb-2">STEP 2. CONVERSION</div>
-                    <h3 class="text-2xl font-bold mb-5">로톡 콘텐츠 광고</h3>
-                    
-                    <!-- 텍스트 영역 높이를 고정하여 하단 리스트 시작 위치를 통일 -->
-                    <div class="h-[7.5rem] sm:h-[6.5rem] md:h-[9rem] lg:h-[6.5rem] xl:h-[5.5rem] mb-4">
-                        <p class="text-brand-textSub leading-relaxed">
-                            최대 1,000명이 경쟁하는 레드오션(분야 광고)을 넘어, 1~2개만 경쟁하는 블루오션(콘텐츠 광고)에서 수임 직전 의뢰인을 독점합니다.
-                        </p>
-                    </div>
-
-                    <ul class="space-y-4">
+                <div class="bg-brand-card p-8 md:p-10 rounded-2xl md:rounded-3xl border border-gray-800">
+                    <div class="text-brand-gold text-xs font-bold tracking-widest mb-2">STEP 2. CONVERSION</div>
+                    <h3 class="text-xl md:text-2xl font-bold mb-5">로톡 콘텐츠 광고</h3>
+                    <p class="text-sm md:text-base text-brand-textSub mb-8 leading-relaxed">
+                        최대 1,000명이 경쟁하는 레드오션(분야 광고)을 넘어, 1~2개만 경쟁하는 블루오션(콘텐츠 광고)에서 수임 직전 의뢰인을 독점합니다.
+                    </p>
+                    <ul class="space-y-4 text-sm md:text-base">
                         <li class="flex items-start">
                             <span class="text-brand-gold mr-3">✓</span>
                             <div>
                                 <strong class="text-white block">원소스 멀티유즈</strong>
-                                <span class="text-sm text-gray-400">블로그 글을 로톡 포스트로 재가공하여 노출</span>
+                                <span class="text-xs md:text-sm text-gray-400">블로그 글을 로톡 포스트로 재가공하여 노출</span>
                             </div>
                         </li>
                         <li class="flex items-start">
                             <span class="text-brand-gold mr-3">✓</span>
                             <div>
                                 <strong class="text-white block">연계 전환 설계</strong>
-                                <span class="text-sm text-gray-400">후킹성 제목과 해결사례로 다이렉트 상담 유도</span>
+                                <span class="text-xs md:text-sm text-gray-400">후킹성 제목과 해결사례로 다이렉트 상담 유도</span>
                             </div>
                         </li>
                     </ul>
@@ -300,65 +383,62 @@
     </section>
 
     <!-- Results Section -->
-    <section id="results" class="py-24 bg-brand-bg border-t border-gray-800 px-6">
+    <section id="results" class="py-20 bg-brand-bg border-t border-gray-800 px-6">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-brand-gold font-bold tracking-widest text-sm mb-4 block">PROVEN DATA</span>
+            <div class="text-center mb-12">
+                <span class="text-brand-gold font-bold tracking-widest text-xs mb-4 block">PROVEN DATA</span>
                 <h2 class="text-2xl md:text-3xl font-bold mb-4">성과로 증명합니다</h2>
-                <p class="text-brand-textSub">단 2개월 만에 유의미한 성장을 이끌어낸 법무법인 L 사례</p>
+                <p class="text-sm md:text-base text-brand-textSub">단 2개월 만에 유의미한 성장을 이끌어낸 법무법인 L 사례</p>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div class="text-center p-8 bg-brand-card rounded-2xl border border-gray-800">
-                    <div class="text-gray-400 text-sm mb-2">월간 조회수 증가</div>
-                    <div class="text-3xl font-bold text-brand-gold">+164<span class="text-xl">%</span></div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="text-center p-6 md:p-8 bg-brand-card rounded-2xl border border-gray-800">
+                    <div class="text-gray-400 text-[10px] md:text-sm mb-2">월간 조회수 증가</div>
+                    <div class="text-2xl md:text-3xl font-bold text-brand-gold">+164<span class="text-lg">%</span></div>
                 </div>
-                <div class="text-center p-8 bg-brand-card rounded-2xl border border-gray-800">
-                    <div class="text-gray-400 text-sm mb-2">월간 방문횟수 증가</div>
-                    <div class="text-3xl font-bold text-brand-gold">+196<span class="text-xl">%</span></div>
+                <div class="text-center p-6 md:p-8 bg-brand-card rounded-2xl border border-gray-800">
+                    <div class="text-gray-400 text-[10px] md:text-sm mb-2">월간 방문횟수 증가</div>
+                    <div class="text-2xl md:text-3xl font-bold text-brand-gold">+196<span class="text-lg">%</span></div>
                 </div>
-                <div class="text-center p-8 bg-brand-card rounded-2xl border border-gray-800">
-                    <div class="text-gray-400 text-sm mb-2">순 방문자수 증가</div>
-                    <div class="text-3xl font-bold text-brand-gold">+208<span class="text-xl">%</span></div>
+                <div class="text-center p-6 md:p-8 bg-brand-card rounded-2xl border border-gray-800">
+                    <div class="text-gray-400 text-[10px] md:text-sm mb-2">순 방문자수 증가</div>
+                    <div class="text-2xl md:text-3xl font-bold text-brand-gold">+208<span class="text-lg">%</span></div>
                 </div>
-                <div class="text-center p-8 bg-brand-card rounded-2xl border border-gray-800">
-                    <div class="text-gray-400 text-sm mb-2">평균 체류시간</div>
-                    <div class="text-3xl font-bold text-brand-gold">2분 47초</div>
+                <div class="text-center p-6 md:p-8 bg-brand-card rounded-2xl border border-gray-800">
+                    <div class="text-gray-400 text-[10px] md:text-sm mb-2">평균 체류시간</div>
+                    <div class="text-2xl md:text-3xl font-bold text-brand-gold whitespace-nowrap">2분 47초</div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Principles Section -->
-    <section id="principles" class="py-24 px-6 bg-brand-card border-y border-gray-800">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-20">
-                <span class="text-brand-gold font-bold tracking-widest text-sm mb-4 block">OUR PRINCIPLES</span>
-                <h2 class="text-3xl md:text-4xl font-bold mb-6">1지역 1분야 1변호사</h2>
-                <p class="text-lg text-brand-textSub"><span class="font-logo font-medium text-white">LawyerMate</span>는 소수정예 파트너십으로 확실한 성장을 만듭니다.</p>
+    <section id="principles" class="py-20 md:py-24 px-6 bg-brand-card border-y border-gray-800">
+        <div class="max-w-6xl mx-auto text-center px-4">
+            <div class="mb-16 md:mb-20">
+                <span class="text-brand-gold font-bold tracking-widest text-xs mb-4 block uppercase">Our Principles</span>
+                <h2 class="text-2xl md:text-4xl font-bold mb-6">1지역 1분야 1변호사</h2>
+                <p class="text-base md:text-lg text-brand-textSub max-w-xl mx-auto"><span class="font-logo font-medium text-white">LawyerMate</span>는 소수정예 파트너십으로 확실한 성장을 만듭니다.</p>
             </div>
-            <div class="grid md:grid-cols-3 gap-10">
-                <!-- Principle 1 -->
-                <div class="p-8 bg-brand-bg rounded-3xl border border-gray-800 hover:border-brand-gold transition duration-300">
-                    <div class="text-brand-gold text-3xl font-bold mb-5 opacity-50">01</div>
-                    <h3 class="text-xl font-bold mb-3">독점적 파트너십</h3>
-                    <p class="text-brand-textSub leading-relaxed font-light">
-                        <strong class="text-brand-gold font-medium">지역과 전문 분야가 겹치는 클라이언트의 대행은 절대 맡지 않습니다.</strong> 해당 지역/분야의 검색 트래픽을 변호사님께 독점적으로 밀어드립니다.
+            <div class="grid md:grid-cols-3 gap-6 md:gap-10">
+                <div class="p-8 bg-brand-bg rounded-3xl border border-gray-800 hover:border-brand-gold transition duration-300 text-left">
+                    <div class="text-brand-gold text-2xl md:text-3xl font-bold mb-5 opacity-50">01</div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3">독점적 파트너십</h3>
+                    <p class="text-sm md:text-base text-brand-textSub leading-relaxed">
+                        <strong class="text-brand-gold font-medium">지역과 분야가 겹치는 클라이언트는 절대 맡지 않습니다.</strong> 검색 트래픽을 변호사님께 독점적으로 밀어드립니다.
                     </p>
                 </div>
-                <!-- Principle 2 -->
-                <div class="p-8 bg-brand-bg rounded-3xl border border-gray-800 hover:border-brand-gold transition duration-300">
-                    <div class="text-brand-gold text-3xl font-bold mb-5 opacity-50">02</div>
-                    <h3 class="text-xl font-bold mb-3">소수정예 집중 전략</h3>
-                    <p class="text-brand-textSub leading-relaxed font-light">
-                        공장형 대행사가 아닙니다. <strong class="text-brand-gold font-medium">소수의 클라이언트에게 리소스를 집중하여</strong> 트래픽의 질을 높이고, 궁극적으로 실제 수임을 증대합니다.
+                <div class="p-8 bg-brand-bg rounded-3xl border border-gray-800 hover:border-brand-gold transition duration-300 text-left">
+                    <div class="text-brand-gold text-2xl md:text-3xl font-bold mb-5 opacity-50">02</div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3">소수정예 집중</h3>
+                    <p class="text-sm md:text-base text-brand-textSub leading-relaxed">
+                        공장형이 아닙니다. <strong class="text-brand-gold font-medium">소수의 파트너에게 리소스를 집중하여</strong> 트래픽의 질을 높이고, 실제 수임을 증대합니다.
                     </p>
                 </div>
-                <!-- Principle 3 -->
-                <div class="p-8 bg-brand-bg rounded-3xl border border-gray-800 hover:border-brand-gold transition duration-300">
-                    <div class="text-brand-gold text-3xl font-bold mb-5 opacity-50">03</div>
-                    <h3 class="text-xl font-bold mb-3">성장을 위한 ONE 팀</h3>
-                    <p class="text-brand-textSub leading-relaxed font-light">
-                        단순 외주가 아닌 <strong class="text-brand-gold font-medium">변호사님의 내부 마케팅 팀처럼</strong> 움직입니다. 철저한 검수, 투명한 데이터 공유, 즉각적인 소통을 약속합니다.
+                <div class="p-8 bg-brand-bg rounded-3xl border border-gray-800 hover:border-brand-gold transition duration-300 text-left">
+                    <div class="text-brand-gold text-2xl md:text-3xl font-bold mb-5 opacity-50">03</div>
+                    <h3 class="text-lg md:text-xl font-bold mb-3">내부 마케팅 팀</h3>
+                    <p class="text-sm md:text-base text-brand-textSub leading-relaxed">
+                        외주가 아닌 <strong class="text-brand-gold font-medium">변호사님의 내부 마케팅 팀처럼</strong> 움직입니다. 철저한 검수와 즉각적인 소통을 약속합니다.
                     </p>
                 </div>
             </div>
@@ -366,113 +446,128 @@
     </section>
 
     <!-- Pricing Section -->
-    <section id="pricing" class="py-24 px-6 relative">
+    <section id="pricing" class="py-20 md:py-24 px-6 relative">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
+            <div class="text-center mb-12 md:mb-16">
                 <h2 class="text-2xl md:text-3xl font-bold mb-4">성장을 위한 세 가지 제안</h2>
-                <p class="text-brand-textSub">변호사님의 단계와 목표에 맞는 최적의 솔루션을 선택하세요.</p>
+                <p class="text-sm md:text-base text-brand-textSub px-2">변호사님의 단계와 목표에 맞는 최적의 솔루션을 선택하세요.</p>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8 items-stretch">
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8 items-stretch">
                 <!-- LIGHT -->
-                <div class="bg-brand-card p-8 rounded-3xl border border-gray-800 flex flex-col relative pricing-card">
-                    <div class="absolute top-0 right-0 bg-gray-800 text-xs px-3 py-1 rounded-bl-xl rounded-tr-3xl text-gray-300">Early Bird</div>
-                    <h3 class="text-xl font-bold text-white mb-2">LIGHT <span class="text-base font-normal text-gray-500 ml-1">라이트</span></h3>
-                    <div class="text-brand-gold text-2xl font-bold mb-5">90<span class="text-lg text-gray-400 font-normal">만원 / 월</span></div>
-                    <ul class="space-y-4 flex-1 text-gray-300">
+                <div class="bg-brand-card p-6 md:p-8 rounded-3xl border border-gray-800 flex flex-col relative pricing-card">
+                    <div class="absolute top-0 right-0 bg-gray-800 text-[10px] px-2.5 py-1 rounded-bl-xl rounded-tr-3xl text-gray-300">Early Bird</div>
+                    <h3 class="text-lg font-bold text-white mb-2">LIGHT <span class="text-sm font-normal text-gray-500 ml-1">라이트</span></h3>
+                    <div class="text-brand-gold text-2xl font-bold mb-5">90<span class="text-lg text-gray-400 font-normal ml-1">만원/월</span></div>
+                    <ul class="space-y-4 flex-1 text-xs md:text-sm text-gray-300">
                         <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 전문 분야 맞춤 키워드 발굴</li>
-                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 법률 콘텐츠 기획 및 작성 (월 4회)</li>
-                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 블로그 C-Rank 및 지수 관리</li>
-                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 네이버 검색 상위 노출 최적화</li>
+                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 법률 콘텐츠 작성 (월 4회)</li>
+                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 블로그 C-Rank 지수 관리</li>
+                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 검색 상위 노출 최적화</li>
                         <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 월간 성과 리포트 제공</li>
                     </ul>
                 </div>
 
                 <!-- BASIC -->
-                <div class="bg-brand-card p-8 rounded-3xl border border-gray-800 flex flex-col relative pricing-card">
-                    <div class="absolute top-0 right-0 bg-brand-gold text-black font-bold text-xs px-3 py-1 rounded-bl-xl rounded-tr-3xl">Best Choice</div>
-                    <h3 class="text-xl font-bold text-brand-gold mb-2">BASIC <span class="text-base font-normal text-gray-400 ml-1">베이직</span></h3>
-                    <div class="text-white text-3xl font-bold mb-5">170<span class="text-lg text-gray-400 font-normal">만원 / 월</span></div>
-                    <ul class="space-y-4 flex-1 text-gray-200">
+                <div class="bg-brand-card p-6 md:p-8 rounded-3xl border border-gray-800 flex flex-col relative pricing-card active-card">
+                    <div class="absolute top-0 right-0 bg-brand-gold text-black font-bold text-[10px] px-2.5 py-1 rounded-bl-xl rounded-tr-3xl">Best Choice</div>
+                    <h3 class="text-lg font-bold text-brand-gold mb-2">BASIC <span class="text-sm font-normal text-gray-400 ml-1">베이직</span></h3>
+                    <div class="text-white text-2xl font-bold mb-5">170<span class="text-lg text-gray-400 font-normal ml-1">만원/월</span></div>
+                    <ul class="space-y-4 flex-1 text-xs md:text-sm text-gray-200">
                         <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 전문 분야 맞춤 키워드 발굴</li>
-                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 고품질 법률 콘텐츠 작성 (월 8회)</li>
-                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 블로그 C-Rank 및 지수 관리</li>
-                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 네이버 검색 상위 노출 최적화</li>
+                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 고품질 콘텐츠 작성 (월 8회)</li>
+                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 블로그 C-Rank 지수 관리</li>
+                        <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 검색 상위 노출 최적화</li>
                         <li class="flex items-center"><span class="mr-2 text-brand-gold">✓</span> 월간 성과 리포트 제공</li>
                     </ul>
                 </div>
 
                 <!-- PREMIUM -->
-                <div class="bg-brand-card p-8 rounded-3xl border border-gray-800 flex flex-col relative pricing-card">
-                    <h3 class="text-xl font-bold text-white mb-2">PREMIUM <span class="text-base font-normal text-gray-500 ml-1">프리미엄</span></h3>
+                <div class="bg-brand-card p-6 md:p-8 rounded-3xl border border-gray-800 flex flex-col relative pricing-card">
+                    <h3 class="text-lg font-bold text-white mb-2">PREMIUM <span class="text-sm font-normal text-gray-500 ml-1">프리미엄</span></h3>
                     <div class="text-white text-2xl font-bold mb-5">별도 협의</div>
-                    <p class="text-sm text-brand-gold mb-4 border-b border-gray-700 pb-2">베이직 패키지 전체 포함 +</p>
-                    <ul class="space-y-4 flex-1 text-gray-300">
-                        <li class="flex items-start"><span class="mr-2 text-brand-gold mt-1">✓</span> <div>로톡 프로필 및 광고 최적화</div></li>
-                        <li class="flex items-start"><span class="mr-2 text-brand-gold mt-1">✓</span> <div>로톡 콘텐츠 광고 신설 및 관리</div></li>
-                        <li class="flex items-start"><span class="mr-2 text-brand-gold mt-1">✓</span> <div>블로그-로톡 채널 연계 시너지 설계</div></li>
-                        <li class="flex items-start"><span class="mr-2 text-brand-gold mt-1">✓</span> <div>전략 미팅 및 브랜딩 컨설팅</div></li>
+                    <p class="text-[10px] md:text-xs text-brand-gold mb-4 border-b border-gray-700 pb-2">베이직 전체 포함 +</p>
+                    <ul class="space-y-4 flex-1 text-xs text-gray-300">
+                        <li class="flex items-start"><span class="mr-2 text-brand-gold">✓</span> <div>로톡 프로필 광고 최적화</div></li>
+                        <li class="flex items-start"><span class="mr-2 text-brand-gold">✓</span> <div>로톡 콘텐츠 광고 관리</div></li>
+                        <li class="flex items-start"><span class="mr-2 text-brand-gold">✓</span> <div>채널 연계 시너지 설계</div></li>
+                        <li class="flex items-start"><span class="mr-2 text-brand-gold">✓</span> <div>전략 미팅 및 컨설팅</div></li>
                     </ul>
                 </div>
             </div>
 
             <!-- Policy -->
-            <div class="mt-12 p-6 bg-brand-card border border-gray-800 rounded-2xl flex flex-col md:flex-row justify-between items-center text-sm text-gray-400 gap-4">
-                <div class="flex items-center"><span class="bg-gray-800 px-2 py-1 rounded mr-3 text-white">Contract</span> 최소 1개월 단위 계약 (권장 3개월)</div>
-                <div class="flex items-center"><span class="bg-gray-800 px-2 py-1 rounded mr-3 text-white">Penalty</span> 중도 해지 시 위약금 없음</div>
-                <div class="flex items-center"><span class="bg-gray-800 px-2 py-1 rounded mr-3 text-white">Ownership</span> 모든 콘텐츠 소유권 법무법인 귀속</div>
+            <div class="mt-10 p-5 bg-brand-card border border-gray-800 rounded-2xl flex flex-col md:flex-row justify-between items-center text-[10px] md:text-sm text-gray-400 gap-4">
+                <div class="flex items-center whitespace-nowrap"><span class="bg-gray-800 px-2 py-0.5 rounded mr-2 text-white">Contract</span> 1개월 단위 계약 가능</div>
+                <div class="flex items-center whitespace-nowrap"><span class="bg-gray-800 px-2 py-0.5 rounded mr-2 text-white">Ownership</span> 모든 콘텐츠 소유권 법무법인 귀속</div>
             </div>
-            <p class="text-center text-xs text-gray-600 mt-4">* 모든 패키지 VAT 별도</p>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-32 px-6 bg-brand-bg border-t border-gray-800 relative overflow-hidden">
-        <!-- 배경 장식 -->
+    <section id="contact" class="py-24 md:py-32 px-6 bg-brand-bg border-t border-gray-800 relative overflow-hidden">
         <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-full bg-brand-gold/5 blur-[150px] rounded-full pointer-events-none"></div>
 
-        <div class="max-w-4xl mx-auto text-center relative z-10">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white">무료 컨설팅으로 시작하세요</h2>
-            <p class="text-lg md:text-xl text-brand-textSub mb-10 leading-relaxed font-light">
-                변호사님의 현재 마케팅 상태를 점검하고 방향성을 잡아드리는 <strong class="text-brand-gold">15분 화상 컨설팅을 무료로 제공</strong>해 드립니다.<br>
-                성공적인 파트너십의 첫걸음을 <span class="font-logo font-medium text-white">LawyerMate</span>와 함께하세요.
+        <div class="max-w-4xl mx-auto text-center relative z-10 px-4">
+            <h2 class="text-2xl md:text-4xl font-bold mb-6 text-white leading-snug">무료 컨설팅으로 시작하세요</h2>
+            <p class="text-base md:text-xl text-brand-textSub mb-10 font-light leading-relaxed">
+                변호사님의 현재 마케팅 상태를 점검해드리는<br class="md:hidden"> <strong class="text-brand-gold">15분 화상 컨설팅을 무료</strong>로 제공합니다.
             </p>
-            <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                <a href="tel:010-4124-2149" class="bg-brand-card border border-brand-gold text-brand-gold px-12 py-5 rounded-full font-bold text-lg md:text-xl hover:bg-brand-gold hover:text-black transition flex items-center justify-center gap-3">
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="tel:010-4124-2149" class="bg-brand-card border border-brand-gold text-brand-gold px-10 py-4 rounded-full font-bold text-lg hover:bg-brand-gold hover:text-black transition flex items-center justify-center gap-3">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                     전화 연결하기
                 </a>
-                <a href="https://open.kakao.com/" target="_blank" class="bg-brand-gold text-black px-12 py-5 rounded-full font-bold text-lg md:text-xl hover:scale-105 transition transform shadow-[0_0_20px_rgba(184,160,106,0.3)] flex items-center justify-center gap-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <a href="#" target="_blank" class="bg-brand-gold text-black px-10 py-4 rounded-full font-bold text-lg hover:scale-105 transition shadow-lg flex items-center justify-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 3c-5.523 0-10 3.525-10 7.875 0 2.825 1.83 5.305 4.635 6.645-.213.784-.766 2.844-.828 3.104-.078.33.108.328.232.242.164-.112 2.583-1.748 3.633-2.483.754.215 1.545.332 2.328.332 5.523 0 10-3.525 10-7.875s-4.477-7.875-10-7.875z"/>
                     </svg>
                     카카오톡 실시간 상담
                 </a>
             </div>
-            <p class="mt-8 text-sm text-gray-500">문의를 남겨주시면 대표가 직접 확인 후 연락드립니다.</p>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-[#0A0C0F] text-gray-600 py-16 text-center text-sm border-t border-gray-900">
-        <div class="mb-6 text-3xl font-bold tracking-tighter text-white font-logo">LawyerMate</div>
+    <footer class="bg-[#0A0C0F] text-gray-600 py-16 text-center text-xs md:text-sm border-t border-gray-900 px-6">
+        <div class="mb-6 text-2xl md:text-3xl font-bold tracking-tighter text-white font-logo">LawyerMate</div>
         <p class="mb-2">대표자: 김창훈, 나종석</p>
         <p>&copy; 2026 <span class="font-logo font-medium">LawyerMate</span>. All Rights Reserved.</p>
     </footer>
 
-    <!-- Interactive Pricing Script -->
+    <!-- Interactive Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Logic
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            mobileMenuButton.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.toggle('open');
+                if (isOpen) {
+                    menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12'); // Close icon
+                } else {
+                    menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16'); // Menu icon
+                }
+            });
+
+            // Close menu when clicking links
+            const links = mobileMenu.querySelectorAll('a');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('open');
+                    menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                });
+            });
+
+            // Pricing Card Interactivity
             const pricingCards = document.querySelectorAll('.pricing-card');
-            
             pricingCards.forEach(card => {
                 card.addEventListener('click', () => {
-                    // Remove active class from all cards
                     pricingCards.forEach(c => c.classList.remove('active-card'));
-                    
-                    // Add active class to the clicked card
                     card.classList.add('active-card');
                 });
             });
